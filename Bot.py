@@ -7,6 +7,7 @@ CHAT = os.environ.get("CHAT_ID", "")
 def send(t):
     requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data={"chat_id": CHAT, "text": t})
 last = None
+send("Test")
 while True:
     try:
         df = yf.download("GC=F", period="5d", interval="15m", progress=False)
