@@ -26,7 +26,6 @@ try:
         price = float(c["Close"])
         atr = float(c["atr"])
         print(f"Check {c.name} price={price} e9={float(c['e9']):.2f} e21={float(c['e21']):.2f} rsi={float(c['rsi']):.0f}")
-        send("TEST Bot punon")
         if p["e9"] < p["e21"] and c["e9"] > c["e21"] and float(c["rsi"]) < 70:
             send(f"BUY GOLD M15\nEntry ~{price:.2f}\nSL {price - 1.5*atr:.2f}\nTP {price + 3*atr:.2f}\nRSI {float(c['rsi']):.0f}")
         if p["e9"] > p["e21"] and c["e9"] < c["e21"] and float(c["rsi"]) > 30:
