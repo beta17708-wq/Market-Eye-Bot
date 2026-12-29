@@ -10,7 +10,7 @@ def send(t):
     requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data={"chat_id": CHAT, "text": t})
 
 try:
-    df = yf.download("GC=F", period="5d", interval="15m", progress=False)
+    df = yf.download("GC=F", period="1d", interval="1m", progress=False)
     if len(df) > 30:
         if isinstance(df.columns, pd.MultiIndex):
             df.columns = df.columns.get_level_values(0)
@@ -27,8 +27,8 @@ try:
         atr = float(c["atr"])
         print(f"Check {c.name} price={price} e9={float(c['e9']):.2f} e21={float(c['e21']):.2f} rsi={float(c['rsi']):.0f}")
         if p["e9"] < p["e21"] and c["e9"] > c["e21"] and float(c["rsi"]) < 70:
-            send(f"BUY GOLD M15\nEntry ~{price:.2f}\nSL {price - 1.5*atr:.2f}\nTP {price + 3*atr:.2f}\nRSI {float(c['rsi']):.0f}")
+            send(f"BUY GOLD M1\nEntry ~{price:.2f}\nSL {price - 1.5*atr:.2f}\nTP {price + 3*atr:.2f}\nRSI {float(c['rsi']):.0f}")
         if p["e9"] > p["e21"] and c["e9"] < c["e21"] and float(c["rsi"]) > 30:
-            send(f"SELL GOLD M15\nEntry ~{price:.2f}\nSL {price + 1.5*atr:.2f}\nTP {price - 3*atr:.2f}\nRSI {float(c['rsi']):.0f}")
+            send(f"SELL GOLD M1\nEntry ~{price:.2f}\nSL {price + 1.5*atr:.2f}\nTP {price - 3*atr:.2f}\nRSI {float(c['rsi']):.0f}")
 except Exception as e:
     print(e)
