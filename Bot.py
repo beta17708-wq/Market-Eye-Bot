@@ -27,8 +27,8 @@ try:
         atr = float(c["atr"])
         print(f"Check {c.name} price={price} e9={float(c['e9']):.2f} e21={float(c['e21']):.2f} rsi={float(c['rsi']):.0f}")
         if p["e9"] < p["e21"] and c["e9"] > c["e21"] and float(c["rsi"]) < 70:
-            send(f"BUY GOLD M15\nEntry ~{price:.2f}\nSL {price - 1.5*atr:.2f}\nTP {price + 3*atr:.2f}\nRSI {float(c['rsi']):.0f}")
+            send(f"🟢 BUY GOLD | M15\n━━━━━━━━━━━━━━\n📍 Entry: {price:.2f}\n🛑 SL: {price - 10:.2f}\n🎯 TP1: {price + 9:.2f}\n🎯 TP2: {price + 16:.2f}\n🎯 TP3: {price + 24:.2f}\n🎯 TP4: Open\n📊 RSI: {float(c['rsi']):.0f}")
         if p["e9"] > p["e21"] and c["e9"] < c["e21"] and float(c["rsi"]) > 30:
-            send(f"SELL GOLD M15\nEntry ~{price:.2f}\nSL {price + 1.5*atr:.2f}\nTP {price - 3*atr:.2f}\nRSI {float(c['rsi']):.0f}")
+            send(f"🔴 SELL GOLD | M15\n━━━━━━━━━━━━━━\n📍 Entry: {price:.2f}\n🛑 SL: {price + 10:.2f}\n🎯 TP1: {price - 9:.2f}\n🎯 TP2: {price - 16:.2f}\n🎯 TP3: {price - 24:.2f}\n🎯 TP4: Open\n📊 RSI: {float(c['rsi']):.0f}")
 except Exception as e:
     print(e)
